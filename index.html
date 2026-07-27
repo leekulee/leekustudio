@@ -170,7 +170,18 @@
   .creds span{font-size:12.5px; background:var(--blush); border:1px solid var(--line);
     padding:5px 11px;border-radius:100px;color:var(--muted);font-weight:600}
 
-  .final{text-align:center; padding:64px 0}
+  .final{padding:64px 0}
+  .form{display:grid; gap:15px; margin:28px auto 0; max-width:540px; text-align:left}
+  .frow{display:grid; grid-template-columns:1fr 1fr; gap:15px}
+  @media(max-width:520px){.frow{grid-template-columns:1fr}}
+  .field label{display:block; font-size:13px; letter-spacing:.02em; color:var(--muted); margin-bottom:6px; font-weight:600}
+  .field input,.field select,.field textarea{width:100%; font-family:inherit; font-size:16px; color:var(--ink);
+    background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:13px 15px; outline:none;
+    transition:border-color .2s, box-shadow .2s}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--danshim); box-shadow:0 0 0 3px var(--danshim-soft)}
+  .field textarea{min-height:112px; resize:vertical}
+  .form .btn{justify-content:center; margin-top:6px; width:100%}
+  .form-note{font-size:12.5px; color:var(--muted); text-align:center; margin-top:2px}
   footer{border-top:1px solid var(--line); padding:28px 0 48px; color:var(--muted); font-size:13.5px}
   .reveal{opacity:0; transform:translateY(26px) scale(.985)}
   .reveal.in{opacity:1; transform:none; transition:opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1)}
@@ -250,7 +261,7 @@
         <a href="#cats">서비스</a>
         <a href="#people">스튜디오</a>
       </div>
-      <a class="nav-cta" href="mailto:leekustudio@gmail.com?subject=%5B%EB%A6%AC%EC%BF%A0%20%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4%5D%20%EB%AC%B4%EB%A3%8C%20%EC%83%81%EB%8B%B4">무료 상담</a>
+      <a class="nav-cta" href="#contact">무료 상담</a>
     </div>
   </nav>
 
@@ -266,7 +277,7 @@
       <p class="lead">콘텐츠를 더 만드는 대신, 이미 들어온 관심을 상담과 매출까지
         놓치지 않는 구조를 만듭니다. 마케팅부터 영상까지 — <span class="leaf-word">한 팀</span>에서.</p>
       <div class="btn-row">
-        <a class="btn" href="mailto:leekustudio@gmail.com?subject=%5B%EB%A6%AC%EC%BF%A0%20%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4%5D%20%EB%AC%B4%EB%A3%8C%20%EC%83%81%EB%8B%B4%20%EC%8B%A0%EC%B2%AD&body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94.%20%EB%AC%B4%EB%A3%8C%20%EC%83%81%EB%8B%B4%EC%9D%84%20%EC%8B%A0%EC%B2%AD%ED%95%A9%EB%8B%88%EB%8B%A4.%0A%0A-%20%EC%97%85%EC%A2%85%3A%0A-%20%EA%B4%80%EC%8B%AC%20%EC%84%9C%EB%B9%84%EC%8A%A4(%EB%A7%88%EC%BC%80%ED%8C%85%2F%EC%98%81%EC%83%81)%3A%0A-%20%EC%97%B0%EB%9D%BD%EC%B2%98%3A">무료 상담 신청 →</a>
+        <a class="btn" href="#contact">무료 상담 신청 →</a>
         <a class="btn ghost" href="#cats">서비스 둘러보기</a>
       </div>
       <p class="fine">교육 · 컨설팅 · 부동산 · 인테리어 · 브랜드를 위한 스튜디오.</p>
@@ -321,7 +332,7 @@
             </ul>
             <div class="guarantee"><strong>보장 —</strong> 매출 숫자가 아니라 <em>문의 시스템의 완성과 작동</em>을 보장합니다.
               조건을 지켰는데도 4주간 문의가 없다면 진단 1회 + 2주 문구 조정을 무상 제공합니다.</div>
-            <div class="catcta"><a class="btn" href="mailto:leekustudio@gmail.com?subject=%5B%EB%A7%88%EC%BC%80%ED%8C%85%5D%20%EB%AC%B4%EB%A3%8C%20%EC%A7%84%EB%8B%A8%20%EC%8B%A0%EC%B2%AD">이 서비스로 상담 신청 →</a></div>
+            <div class="catcta"><a class="btn" href="#contact">이 서비스로 상담 신청 →</a></div>
           </div></div>
         </details>
 
@@ -345,7 +356,7 @@
               <li><span>월 단위 영상 콘텐츠 운영</span><span class="amt">문의</span></li>
             </ul>
             <p class="note">* 분량·촬영 유무에 따라 견적이 달라집니다. 상담 시 안내드립니다.</p>
-            <div class="catcta"><a class="btn ghost" href="mailto:leekustudio@gmail.com?subject=%5B%EC%98%81%EC%83%81%C2%B7%ED%8E%B8%EC%A7%91%5D%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98">영상 견적 문의 →</a></div>
+            <div class="catcta"><a class="btn ghost" href="#contact">영상 견적 문의 →</a></div>
           </div></div>
         </details>
 
@@ -392,16 +403,36 @@
     </div>
   </section>
 
-  <section class="final">
-    <div class="col reveal">
+  <section class="final" id="contact">
+    <div class="col reveal" style="text-align:center">
       <svg style="width:52px;height:52px;margin:0 auto 6px;display:block" viewBox="0 0 200 200" aria-hidden="true"><use href="#mugunghwa"/></svg>
       <h2>먼저, 30분만 이야기해요</h2>
-      <p class="lead" style="margin:0 auto 10px; text-align:center">지금 무엇이 막혀 있는지 무료로 함께 봅니다.
+      <p class="lead" style="margin:0 auto 4px; text-align:center">아래에 남겨주시면 하루 안에 연락드립니다.
         마케팅이든 영상이든, 필요한 것부터.</p>
-      <div class="btn-row" style="justify-content:center">
-        <a class="btn" href="mailto:leekustudio@gmail.com?subject=%5B%EB%A6%AC%EC%BF%A0%20%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4%5D%20%EB%AC%B4%EB%A3%8C%20%EC%83%81%EB%8B%B4%20%EC%8B%A0%EC%B2%AD&body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94.%20%EB%AC%B4%EB%A3%8C%20%EC%83%81%EB%8B%B4%EC%9D%84%20%EC%8B%A0%EC%B2%AD%ED%95%A9%EB%8B%88%EB%8B%A4.%0A%0A-%20%EC%97%85%EC%A2%85%3A%0A-%20%EA%B4%80%EC%8B%AC%20%EC%84%9C%EB%B9%84%EC%8A%A4%3A%0A-%20%EC%97%B0%EB%9D%BD%EC%B2%98%3A">무료 상담 신청 →</a>
-      </div>
-      <p class="fine">신청하면 leekustudio@gmail.com 으로 메일이 열립니다.</p>
+      <form class="form" action="https://formsubmit.co/leekustudio@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="[리쿠 스튜디오] 새 상담 신청 🌸">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://leekulee.github.io/leekustudio/?sent=1">
+        <div class="frow">
+          <div class="field"><label>성함</label><input type="text" name="성함" required placeholder="홍길동"></div>
+          <div class="field"><label>연락처 (전화 또는 이메일)</label><input type="text" name="연락처" required placeholder="010-0000-0000"></div>
+        </div>
+        <div class="frow">
+          <div class="field"><label>업종</label><input type="text" name="업종" placeholder="예: 부동산 경매 교육"></div>
+          <div class="field"><label>관심 서비스</label>
+            <select name="관심 서비스">
+              <option>마케팅 · 고객문의 시스템</option>
+              <option>영상 · 편집</option>
+              <option>둘 다 관심 있어요</option>
+              <option>아직 잘 모르겠어요</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label>문의 내용 (선택)</label><textarea name="문의 내용" placeholder="지금 가장 고민되는 부분을 편하게 적어주세요."></textarea></div>
+        <button type="submit" class="btn">무료 상담 신청하기 →</button>
+        <p class="form-note">신청하면 leekustudio@gmail.com 으로 바로 전달됩니다.</p>
+      </form>
     </div>
   </section>
 
