@@ -104,6 +104,13 @@
   .btn:hover{transform:translateY(-2px); filter:brightness(1.06)}
   .btn.ghost{background:transparent; color:var(--ink); border:1px solid var(--line); box-shadow:none}
   .btn-row{display:flex; flex-wrap:wrap; gap:12px; margin-top:30px}
+  .promo-pill{display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:700;
+    color:var(--danshim-ink); background:var(--danshim-soft); padding:7px 15px; border-radius:100px; margin-bottom:20px}
+  .promo-pill .d{width:7px; height:7px; border-radius:50%; background:var(--danshim); animation:pulse 1.8s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+  .offerbar{display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px 18px;
+    background:var(--danshim-soft); border-radius:16px; padding:16px 20px; margin:22px auto 0; max-width:540px}
+  .offerbar b{color:var(--danshim-ink)} .offerbar .sep{color:var(--danshim); opacity:.4}
   a,button,summary{cursor:none}
   .fine{font-size:14px; color:var(--muted); margin-top:16px}
 
@@ -180,6 +187,8 @@
   .tcard .who{display:flex; align-items:center; gap:8px; margin-top:16px; padding-top:14px;
     border-top:1px solid var(--line); font-size:13px; color:var(--danshim-ink); font-weight:700}
   .tcard .who svg{width:20px; height:20px; flex:0 0 auto}
+  .tcard .stat{font-family:var(--serif); font-size:36px; line-height:1; color:var(--danshim-ink); margin-bottom:8px}
+  .tcard.star{background:linear-gradient(180deg, var(--danshim-soft), var(--surface)); border-color:var(--danshim)}
   .final{padding:64px 0}
   .form{display:grid; gap:15px; margin:28px auto 0; max-width:540px; text-align:left}
   .frow{display:grid; grid-template-columns:1fr 1fr; gap:15px}
@@ -283,6 +292,7 @@
         <svg class="badge" viewBox="0 0 200 200" aria-hidden="true"><use href="#mugunghwa"/></svg>
         <span class="nm">리쿠 스튜디오<small>Leeku Studio</small></span>
       </div>
+      <div class="promo-pill"><span class="d"></span>이번 기수 파일럿 5팀 한정 모집</div>
       <p class="eyebrow">마케팅 · 영상 · 콘텐츠</p>
       <h1>흩어진 관심을<br>하나의 <span class="dan-word">길</span>로 피워냅니다.</h1>
       <p class="lead">콘텐츠를 더 만드는 대신, 이미 들어온 관심을 상담과 매출까지
@@ -394,22 +404,23 @@
       <h2>말보다, 만들어온 것으로</h2>
       <p class="lead">아직 광고 문구 대신 실제 경력으로 이야기합니다.</p>
       <div class="trust">
+        <div class="tcard star">
+          <svg class="qm" viewBox="0 0 200 200" aria-hidden="true"><use href="#mugunghwa"/></svg>
+          <div class="stat">41명</div>
+          <h3>부동산 경매 원데이클래스, 오프라인 41명 참석</h3>
+          <p>매일옥션 원데이클래스를 체험단·신청폼·제휴 등 다중 채널로 모집해, 관심을 실제 오프라인 참석까지 연결했습니다. — 이 서비스가 하는 바로 그 일입니다.</p>
+          <div class="who"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#mugunghwa"/></svg>이규리 · 한국경공매협회 마케팅</div>
+        </div>
         <div class="tcard">
           <svg class="qm" viewBox="0 0 200 200" aria-hidden="true"><use href="#mugunghwa"/></svg>
-          <h3>셀럽 유튜브 채널을 직접 만든 현직 방송 PD</h3>
+          <h3>셀럽 유튜브 채널을 만든 현직 방송 PD</h3>
           <p>‘세븐의 골프칠래’, 이승윤 캠핑 채널을 기획·연출·편집한 PD와 함께 영상을 만듭니다.</p>
           <div class="who"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#mugunghwa"/></svg>영상 파트너 · 현직 PD</div>
         </div>
         <div class="tcard">
           <svg class="qm" viewBox="0 0 200 200" aria-hidden="true"><use href="#mugunghwa"/></svg>
           <h3>건강·웰니스 매체에서 다진 성과 마케팅</h3>
-          <p>헬스조선에서 성과 광고와 콘텐츠를 운영하며 매체별 광고 효율을 직접 관리했습니다.</p>
-          <div class="who"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#mugunghwa"/></svg>이규리 · 마케팅 디렉터</div>
-        </div>
-        <div class="tcard">
-          <svg class="qm" viewBox="0 0 200 200" aria-hidden="true"><use href="#mugunghwa"/></svg>
-          <h3>고관여 업종을 아는 부동산 경매 현직 마케터</h3>
-          <p>한국경공매협회에서 현직으로 마케팅을 이끌며, 문의 한 건의 가치가 큰 업종을 이해합니다.</p>
+          <p>헬스조선에서 성과 광고와 콘텐츠를 운영하며 카카오모먼트·네이버·구글 매체별 광고 효율을 직접 관리했습니다.</p>
           <div class="who"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#mugunghwa"/></svg>이규리 · 마케팅 디렉터</div>
         </div>
         <div class="tcard">
@@ -455,6 +466,11 @@
       <h2>먼저, 30분만 이야기해요</h2>
       <p class="lead" style="margin:0 auto 4px; text-align:center">아래에 남겨주시면 하루 안에 연락드립니다.
         마케팅이든 영상이든, 필요한 것부터.</p>
+      <div class="offerbar">
+        <span><b>30분 진단 무료</b></span><span class="sep">·</span>
+        <span><b>이번 기수 5팀</b> 한정</span><span class="sep">·</span>
+        <span>매출 아닌 <b>작동을 보장</b></span>
+      </div>
       <form class="form" action="https://formsubmit.co/leekustudio@gmail.com" method="POST">
         <input type="hidden" name="_subject" value="[리쿠 스튜디오] 새 상담 신청 🌸">
         <input type="hidden" name="_captcha" value="false">
