@@ -1,0 +1,444 @@
+<!doctype html><html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="리쿠 스튜디오 — 마케팅과 영상. 흩어진 관심을 상담과 매출까지 잇는 스튜디오.">
+<meta property="og:title" content="리쿠 스튜디오 · 마케팅과 영상">
+<meta property="og:description" content="흩어진 관심을 하나의 길로. 마케팅부터 영상까지 한 팀에서.">
+<meta name="theme-color" content="#FBEEF1">
+</head><body>
+<title>리쿠 스튜디오 · 마케팅과 영상</title>
+<style>
+  :root{
+    --blush:#FBEEF1; --surface:#FFF7F9; --ink:#3A2430; --muted:#8C6C79;
+    --line:#F0D9E0; --danshim:#B02E63; --danshim-soft:#F7DEE8; --danshim-ink:#8A2049;
+    --leaf:#6E9070; --leaf-soft:#E4EEE2;
+    --shadow:0 1px 2px rgba(90,40,60,.05), 0 16px 42px rgba(150,60,100,.10);
+    --maxw:820px; --serif:"AppleMyungjo","Nanum Myeongjo","Songti SC",serif;
+    --sans:"Apple SD Gothic Neo","Pretendard",Pretendard,"Noto Sans KR","Malgun Gothic",-apple-system,system-ui,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){:root{
+    --blush:#1C1218; --surface:#271A21; --ink:#F1E1E8; --muted:#B694A3;
+    --line:#3A2731; --danshim:#E06693; --danshim-soft:#39202C; --danshim-ink:#F3BAD0;
+    --leaf:#93BA9A; --leaf-soft:#1E2A20;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 18px 46px rgba(0,0,0,.4);
+  }}
+  :root[data-theme="dark"]{
+    --blush:#1C1218; --surface:#271A21; --ink:#F1E1E8; --muted:#B694A3;
+    --line:#3A2731; --danshim:#E06693; --danshim-soft:#39202C; --danshim-ink:#F3BAD0;
+    --leaf:#93BA9A; --leaf-soft:#1E2A20;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 18px 46px rgba(0,0,0,.4);
+  }
+  :root[data-theme="light"]{
+    --blush:#FBEEF1; --surface:#FFF7F9; --ink:#3A2430; --muted:#8C6C79;
+    --line:#F0D9E0; --danshim:#B02E63; --danshim-soft:#F7DEE8; --danshim-ink:#8A2049;
+    --leaf:#6E9070; --leaf-soft:#E4EEE2;
+    --shadow:0 1px 2px rgba(90,40,60,.05), 0 16px 42px rgba(150,60,100,.10);
+  }
+  *{box-sizing:border-box}
+  .wrap{margin:0; background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='%23B02E63' fill-opacity='0.035'%3E%3Ccircle cx='16' cy='16' r='2.4'/%3E%3Ccircle cx='16' cy='10' r='2.4'/%3E%3Ccircle cx='16' cy='22' r='2.4'/%3E%3Ccircle cx='10' cy='16' r='2.4'/%3E%3Ccircle cx='22' cy='16' r='2.4'/%3E%3Ccircle cx='48' cy='48' r='2.4'/%3E%3Ccircle cx='48' cy='42' r='2.4'/%3E%3Ccircle cx='48' cy='54' r='2.4'/%3E%3Ccircle cx='42' cy='48' r='2.4'/%3E%3Ccircle cx='54' cy='48' r='2.4'/%3E%3C/g%3E%3C/svg%3E"),
+      radial-gradient(120% 80% at 85% -5%, rgba(176,46,99,.06), transparent 55%),
+      var(--blush);
+    color:var(--ink); font-family:var(--sans); font-size:17px; line-height:1.85;
+    -webkit-font-smoothing:antialiased; position:relative; overflow:hidden}
+  .col{max-width:var(--maxw); margin:0 auto; padding:0 26px; position:relative; z-index:2}
+  .serif{font-family:var(--serif)}
+  .eyebrow{font-size:12px; letter-spacing:.34em; text-transform:uppercase;
+    color:var(--danshim-ink); font-weight:700; margin:0 0 18px}
+  h1{font-family:var(--serif); font-weight:400; font-size:clamp(34px,7.4vw,60px);
+    line-height:1.24; letter-spacing:-.01em; margin:0 0 22px; text-wrap:balance}
+  h2{font-family:var(--serif); font-weight:400; font-size:clamp(24px,5vw,36px);
+    line-height:1.32; letter-spacing:-.01em; margin:0 0 12px; text-wrap:balance}
+  h3{font-size:18px; font-weight:700; margin:0; letter-spacing:-.01em}
+  p{margin:0 0 16px}
+  .lead{font-size:19px; color:var(--muted); max-width:34em}
+  .dan-word{color:var(--danshim-ink); font-weight:600}
+  .leaf-word{color:var(--leaf); font-weight:600}
+
+  /* ambient falling petals canvas */
+  #petals{position:absolute; inset:0; width:100%; height:100%; z-index:1; pointer-events:none}
+  /* cursor flowers layer */
+  #cursorlayer{position:fixed; inset:0; z-index:60; pointer-events:none; overflow:hidden}
+  .cflower{position:fixed; width:26px; height:26px; transform:translate(-50%,-50%);
+    will-change:transform,opacity; animation:bloomfloat 1.2s ease-out forwards}
+  @keyframes bloomfloat{
+    0%{opacity:0; transform:translate(-50%,-50%) scale(.2) rotate(0deg)}
+    25%{opacity:.95}
+    100%{opacity:0; transform:translate(-50%,-140%) scale(1) rotate(40deg)}
+  }
+
+  /* hero bloom */
+  header.hero{padding:64px 0 24px}
+  .mark{display:inline-flex; align-items:center; gap:12px; margin-bottom:26px}
+  .mark .badge{width:44px;height:44px}
+  .mark .nm{font-family:var(--serif); font-size:20px; letter-spacing:.02em}
+  .mark .nm small{display:block; font-family:var(--sans); font-size:11px; letter-spacing:.28em;
+    color:var(--muted); text-transform:uppercase; margin-top:2px}
+  .herobloom{position:absolute; right:-24px; top:22px; width:300px; height:320px; z-index:1;
+    opacity:.95; animation:breathe 9s ease-in-out infinite; transform-origin:60% 70%}
+  @media(max-width:760px){.herobloom{width:200px;height:214px;right:-46px;top:2px;opacity:.5}}
+  .filmbanner{width:100%; height:auto; display:block; margin:4px 0 18px; border-radius:16px}
+  .divider{display:block; width:min(320px,70%); height:42px; margin:2px auto 0}
+  @keyframes breathe{0%,100%{transform:rotate(-4deg) scale(1)}50%{transform:rotate(3deg) scale(1.04)}}
+
+  .btn{display:inline-flex; align-items:center; gap:9px; cursor:none; text-decoration:none;
+    background:var(--danshim); color:#FFF3F7; border:none; font-family:var(--sans);
+    font-size:16px; font-weight:700; letter-spacing:-.01em; padding:15px 28px; border-radius:100px;
+    box-shadow:var(--shadow); transition:transform .18s ease, filter .18s ease}
+  .btn:hover{transform:translateY(-2px); filter:brightness(1.06)}
+  .btn.ghost{background:transparent; color:var(--ink); border:1px solid var(--line); box-shadow:none}
+  .btn-row{display:flex; flex-wrap:wrap; gap:12px; margin-top:30px}
+  a,button,summary{cursor:none}
+  .fine{font-size:14px; color:var(--muted); margin-top:16px}
+
+  section{padding:52px 0; border-top:1px solid var(--line); position:relative}
+  .vlabel{font-family:var(--serif); font-size:13px; letter-spacing:.3em; color:var(--danshim);
+    writing-mode:vertical-rl; position:absolute; left:8px; top:52px; opacity:.65}
+  @media(max-width:900px){.vlabel{display:none}}
+  .checklist{list-style:none; margin:24px 0 0; padding:0; display:grid; gap:13px}
+  .checklist li{display:flex; gap:13px; align-items:flex-start; font-size:16.5px}
+  .checklist .mk{flex:0 0 auto; width:25px;height:25px;border-radius:8px; display:grid;place-items:center;
+    font-size:13px;font-weight:800; margin-top:4px}
+  .mk.no{background:var(--danshim-soft); color:var(--danshim-ink)}
+  .mk.yes{background:var(--leaf-soft); color:var(--leaf)}
+  .pquote{font-family:var(--serif); border-left:2px solid var(--danshim); padding:6px 0 6px 22px;
+    margin:26px 0 0; color:var(--ink); font-size:20px; line-height:1.6}
+
+  .cats{display:grid; gap:14px; margin-top:26px}
+  .cat{background:var(--surface); border:1px solid var(--line); border-radius:18px;
+    overflow:hidden; box-shadow:var(--shadow); transition:border-color .25s}
+  .cat:hover{border-color:var(--danshim)}
+  .cat-head{width:100%; display:flex; align-items:center; gap:16px; text-align:left;
+    background:none; border:none; padding:22px; font-family:inherit; color:inherit}
+  .cat-no{font-family:var(--serif); font-size:16px; color:var(--danshim); width:26px; flex:0 0 auto}
+  .cat-t{flex:1}
+  .cat-t .kr{font-family:var(--serif); font-size:21px; letter-spacing:.01em}
+  .cat-t .desc{font-size:14px; color:var(--muted); margin-top:2px}
+  .cat-plus{width:30px;height:30px;border-radius:50%; border:1px solid var(--line);
+    display:grid;place-items:center; flex:0 0 auto; transition:transform .3s, background .3s, color .3s}
+  .cat-plus svg{width:14px;height:14px}
+  .cat[open] .cat-plus{transform:rotate(45deg); background:var(--danshim); color:#FFF3F7; border-color:var(--danshim)}
+  .cat-body{max-height:0; overflow:hidden; transition:max-height .45s cubic-bezier(.3,.7,.2,1)}
+  .cat[open] .cat-body{max-height:1500px}
+  .cat-inner{padding:2px 22px 26px}
+  .cat.soon{opacity:.72}
+  .tagpill{display:inline-block; font-size:11.5px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--leaf); background:var(--leaf-soft); padding:4px 11px; border-radius:100px; font-weight:700}
+  .tagpill.dan{color:var(--danshim-ink); background:var(--danshim-soft)}
+
+  .steps{display:grid; gap:11px; margin:18px 0 0; counter-reset:s}
+  .step{display:grid; grid-template-columns:auto 1fr; gap:15px; align-items:start;
+    padding:14px 0; border-top:1px dashed var(--line)}
+  .step:first-child{border-top:none}
+  .step .n{counter-increment:s; width:36px;height:36px;border-radius:50%; background:var(--leaf);
+    color:#FFF7F2; display:grid;place-items:center; font-family:var(--serif); font-size:14px}
+  .step .n::before{content:counter(s) "주"}
+  .step p{margin:3px 0 0; color:var(--muted); font-size:15px}
+
+  .ladder{list-style:none; margin:20px 0 0; padding:0; display:grid; gap:1px;
+    background:var(--line); border:1px solid var(--line); border-radius:14px; overflow:hidden}
+  .ladder li{display:flex; justify-content:space-between; gap:14px; align-items:baseline;
+    background:var(--surface); padding:14px 18px; font-size:15.5px}
+  .ladder .amt{font-weight:700; color:var(--danshim-ink); white-space:nowrap; font-variant-numeric:tabular-nums}
+  .ladder li.hi{background:var(--danshim-soft)}
+  .note{font-size:13.5px; color:var(--muted); margin-top:14px}
+  .guarantee{background:var(--leaf-soft); border-radius:14px; padding:20px; margin-top:20px; font-size:15.5px}
+  .guarantee strong{color:var(--leaf)}
+  .catcta{margin-top:22px}
+
+  .people{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:24px}
+  @media(max-width:620px){.people{grid-template-columns:1fr}}
+  .person{background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:22px; box-shadow:var(--shadow)}
+  .person .av{width:56px;height:56px;margin-bottom:14px}
+  .creds{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+  .creds span{font-size:12.5px; background:var(--blush); border:1px solid var(--line);
+    padding:5px 11px;border-radius:100px;color:var(--muted);font-weight:600}
+
+  .final{text-align:center; padding:64px 0}
+  footer{border-top:1px solid var(--line); padding:28px 0 48px; color:var(--muted); font-size:13.5px}
+  .reveal{opacity:0; transform:translateY(16px)}
+  .reveal.in{opacity:1; transform:none; transition:opacity .7s ease, transform .7s ease}
+  @media(prefers-reduced-motion:reduce){
+    .reveal{opacity:1!important; transform:none!important}
+    .herobloom{animation:none} .btn:hover{transform:none}
+  }
+</style>
+
+<!-- reusable 무궁화 blossom -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <radialGradient id="petalg" cx="50%" cy="82%" r="75%">
+    <stop offset="0%" stop-color="var(--danshim)"/>
+    <stop offset="34%" stop-color="#E884AC"/>
+    <stop offset="100%" stop-color="#FBDDE7"/>
+  </radialGradient>
+  <g id="mugunghwa">
+    <g>
+      <g id="petalset">
+        <g transform="rotate(0 100 100)"><path d="M100 100 C74 58 80 22 100 18 C120 22 126 58 100 100Z" fill="url(#petalg)"/>
+          <path d="M100 96 L100 40 M100 92 L88 48 M100 92 L112 48" stroke="var(--danshim)" stroke-width="1.5" opacity=".5" fill="none" stroke-linecap="round"/></g>
+      </g>
+      <use href="#petalset" transform="rotate(72 100 100)"/>
+      <use href="#petalset" transform="rotate(144 100 100)"/>
+      <use href="#petalset" transform="rotate(216 100 100)"/>
+      <use href="#petalset" transform="rotate(288 100 100)"/>
+    </g>
+    <circle cx="100" cy="100" r="15" fill="var(--danshim)"/>
+    <path d="M100 100 C104 84 103 74 100 64" stroke="#E9B84C" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <circle cx="100" cy="66" r="3.4" fill="#F2CE6A"/><circle cx="94" cy="72" r="2.6" fill="#F2CE6A"/><circle cx="106" cy="73" r="2.6" fill="#F2CE6A"/>
+  </g>
+
+  <!-- leaf -->
+  <path id="leaf" d="M0 0 C24 -6 42 -28 38 -58 C12 -50 -6 -28 0 0 Z" fill="var(--leaf)"/>
+  <!-- bud -->
+  <g id="bud"><ellipse cx="0" cy="0" rx="9" ry="15" fill="var(--danshim)" opacity=".85"/>
+    <path d="M-9 4 C-4 16 4 16 9 4" fill="var(--leaf)"/></g>
+
+  <!-- 무궁화 가지 (branch composition) -->
+  <g id="branch">
+    <path d="M150 320 C140 250 168 210 150 150 C138 108 160 78 150 46" fill="none" stroke="var(--leaf)" stroke-width="5" stroke-linecap="round"/>
+    <use href="#leaf" transform="translate(150 250) rotate(150) scale(1.1)"/>
+    <use href="#leaf" transform="translate(150 205) rotate(-155) scale(1.1)"/>
+    <use href="#leaf" transform="translate(150 300) rotate(135) scale(.9)"/>
+    <g transform="translate(150 78) scale(.9) translate(-100 -100)"><use href="#mugunghwa"/></g>
+    <g transform="translate(92 168) scale(.62) translate(-100 -100)"><use href="#mugunghwa"/></g>
+    <use href="#bud" transform="translate(214 150) rotate(20) scale(1.2)"/>
+  </g>
+
+  <!-- 영상 프레임 모티프 -->
+  <g id="film">
+    <rect x="8" y="8" width="304" height="164" rx="16" fill="var(--surface)" stroke="var(--line)" stroke-width="2"/>
+    <g fill="var(--danshim-soft)"><rect x="20" y="18" width="14" height="10" rx="2"/><rect x="44" y="18" width="14" height="10" rx="2"/><rect x="68" y="18" width="14" height="10" rx="2"/><rect x="286" y="18" width="14" height="10" rx="2"/><rect x="262" y="18" width="14" height="10" rx="2"/><rect x="20" y="152" width="14" height="10" rx="2"/><rect x="286" y="152" width="14" height="10" rx="2"/><rect x="44" y="152" width="14" height="10" rx="2"/><rect x="262" y="152" width="14" height="10" rx="2"/></g>
+    <circle cx="160" cy="90" r="34" fill="var(--danshim)"/>
+    <path d="M151 76 L151 104 L176 90 Z" fill="#FFF3F7"/>
+    <g transform="translate(276 128) scale(.34) translate(-100 -100)"><use href="#mugunghwa"/></g>
+  </g>
+
+  <!-- 잎가지 구분선 -->
+  <g id="divider">
+    <line x1="0" y1="20" x2="120" y2="20" stroke="var(--line)" stroke-width="1.5"/>
+    <line x1="200" y1="20" x2="320" y2="20" stroke="var(--line)" stroke-width="1.5"/>
+    <use href="#leaf" transform="translate(128 20) rotate(200) scale(.5)"/>
+    <use href="#leaf" transform="translate(192 20) rotate(160) scale(.5)"/>
+    <g transform="translate(160 20) scale(.28) translate(-100 -100)"><use href="#mugunghwa"/></g>
+  </g>
+</defs></svg>
+
+<div class="wrap">
+  <canvas id="petals"></canvas>
+  <div id="cursorlayer"></div>
+
+  <header class="hero">
+    <svg class="herobloom" viewBox="0 0 300 320" aria-hidden="true"><use href="#branch"/></svg>
+    <div class="col">
+      <div class="mark">
+        <svg class="badge" viewBox="0 0 200 200" aria-hidden="true"><use href="#mugunghwa"/></svg>
+        <span class="nm">리쿠 스튜디오<small>Leeku Studio</small></span>
+      </div>
+      <p class="eyebrow">마케팅 · 영상 · 콘텐츠</p>
+      <h1>흩어진 관심을<br>하나의 <span class="dan-word">길</span>로 피워냅니다.</h1>
+      <p class="lead">콘텐츠를 더 만드는 대신, 이미 들어온 관심을 상담과 매출까지
+        놓치지 않는 구조를 만듭니다. 마케팅부터 영상까지 — <span class="leaf-word">한 팀</span>에서.</p>
+      <div class="btn-row">
+        <a class="btn" href="mailto:leekustudio@gmail.com?subject=%5B%EB%A6%AC%EC%BF%A0%20%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4%5D%20%EB%AC%B4%EB%A3%8C%20%EC%83%81%EB%8B%B4%20%EC%8B%A0%EC%B2%AD&body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94.%20%EB%AC%B4%EB%A3%8C%20%EC%83%81%EB%8B%B4%EC%9D%84%20%EC%8B%A0%EC%B2%AD%ED%95%A9%EB%8B%88%EB%8B%A4.%0A%0A-%20%EC%97%85%EC%A2%85%3A%0A-%20%EA%B4%80%EC%8B%AC%20%EC%84%9C%EB%B9%84%EC%8A%A4(%EB%A7%88%EC%BC%80%ED%8C%85%2F%EC%98%81%EC%83%81)%3A%0A-%20%EC%97%B0%EB%9D%BD%EC%B2%98%3A">무료 상담 신청 →</a>
+        <a class="btn ghost" href="#cats">서비스 둘러보기</a>
+      </div>
+      <p class="fine">교육 · 컨설팅 · 부동산 · 인테리어 · 브랜드를 위한 스튜디오.</p>
+    </div>
+  </header>
+
+  <section>
+    <span class="vlabel">問 · 문제</span>
+    <div class="col reveal">
+      <h2>혹시, 이런 상황인가요?</h2>
+      <ul class="checklist">
+        <li><span class="mk no">!</span><span>콘텐츠는 꾸준히 올리는데 문의로 이어지지 않는다</span></li>
+        <li><span class="mk no">!</span><span>댓글 · DM · 전화 문의가 흩어져서 놓친다</span></li>
+        <li><span class="mk no">!</span><span>문의가 와도 답변이 늦거나 담당자마다 말이 다르다</span></li>
+        <li><span class="mk no">!</span><span>관심을 보이던 고객이 답장 후 조용히 사라진다</span></li>
+        <li><span class="mk no">!</span><span>영상·콘텐츠를 맡길 곳이 마땅치 않다</span></li>
+      </ul>
+      <p class="pquote">콘텐츠가 부족한 게 아닙니다.<br>관심을 매출까지 잇는 <span class="dan-word">‘길’</span>이 없을 뿐입니다.</p>
+      <svg class="divider" viewBox="0 0 320 42" aria-hidden="true"><use href="#divider"/></svg>
+    </div>
+  </section>
+
+  <section id="cats">
+    <span class="vlabel">品 · 서비스</span>
+    <div class="col reveal">
+      <p class="eyebrow">Services</p>
+      <h2>필요한 만큼, 골라 맡기세요</h2>
+      <p class="lead">카테고리를 눌러 펼쳐보세요. 마케팅과 영상, 앞으로 더해질 서비스까지.</p>
+      <div class="cats">
+        <details class="cat" open>
+          <summary class="cat-head">
+            <span class="cat-no serif">壹</span>
+            <span class="cat-t"><span class="kr">마케팅 · 고객문의 시스템</span>
+              <span class="desc">4주 안에 문의→상담 흐름을 함께 완성</span></span>
+            <span class="cat-plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+          </summary>
+          <div class="cat-body"><div class="cat-inner">
+            <span class="tagpill dan">대표 서비스</span>
+            <p style="margin-top:14px">콘텐츠를 더 만들어주는 게 아니라, 고객이 <strong>보고 → 질문하고 → 상담을 신청하는</strong>
+              하나의 흐름을 함께 만듭니다. 헬스 PT처럼, 대신 해주는 게 아니라 반복 가능한 구조를 남깁니다.</p>
+            <div class="steps">
+              <div class="step"><div class="n"></div><div><h3>누구에게 무엇을 제안하는가</h3><p>핵심 고객·상품·CTA를 하나로 확정</p></div></div>
+              <div class="step"><div class="n"></div><div><h3>무엇을 보고 문의하게 할까</h3><p>콘텐츠 주제·첫 답변·FAQ 문구 제작</p></div></div>
+              <div class="step"><div class="n"></div><div><h3>문의가 어디로 모이는가</h3><p>DM·폼·예약 한 경로 + 사전질문·기록표</p></div></div>
+              <div class="step"><div class="n"></div><div><h3>어디서 이탈하고 무엇을 바꿀까</h3><p>4주 데이터로 병목 한 곳 수정</p></div></div>
+            </div>
+            <ul class="ladder">
+              <li><span>30분 적합성 진단</span><span class="amt">무료</span></li>
+              <li class="hi"><span>4주 고객문의 시스템</span><span class="amt">49만원</span></li>
+              <li><span>8주 실행 확장</span><span class="amt">+80만원</span></li>
+              <li><span>직접 구축형 (설정까지 대행)</span><span class="amt">199~299만원</span></li>
+            </ul>
+            <div class="guarantee"><strong>보장 —</strong> 매출 숫자가 아니라 <em>문의 시스템의 완성과 작동</em>을 보장합니다.
+              조건을 지켰는데도 4주간 문의가 없다면 진단 1회 + 2주 문구 조정을 무상 제공합니다.</div>
+            <div class="catcta"><a class="btn" href="mailto:leekustudio@gmail.com?subject=%5B%EB%A7%88%EC%BC%80%ED%8C%85%5D%20%EB%AC%B4%EB%A3%8C%20%EC%A7%84%EB%8B%A8%20%EC%8B%A0%EC%B2%AD">이 서비스로 상담 신청 →</a></div>
+          </div></div>
+        </details>
+
+        <details class="cat">
+          <summary class="cat-head">
+            <span class="cat-no serif">貳</span>
+            <span class="cat-t"><span class="kr">영상 · 편집</span>
+              <span class="desc">현직 PD와 함께하는 영상 제작·편집 외주</span></span>
+            <span class="cat-plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+          </summary>
+          <div class="cat-body"><div class="cat-inner">
+            <svg class="filmbanner" viewBox="0 0 320 180" aria-hidden="true"><use href="#film"/></svg>
+            <span class="tagpill">PD 파트너</span>
+            <p style="margin-top:14px">유튜브 <strong>‘세븐의 골프칠래’</strong>, <strong>이승윤 캠핑 채널</strong>을 만든
+              현직 방송 PD와 협업합니다. 기획부터 촬영·편집까지, 마케팅 흐름과 하나로 이어져
+              조회수가 아니라 <span class="leaf-word">문의로 이어지는</span> 영상을 지향합니다.</p>
+            <ul class="ladder">
+              <li><span>숏폼 편집 (릴스·쇼츠)</span><span class="amt">문의</span></li>
+              <li><span>브랜드·홍보 영상 제작</span><span class="amt">문의</span></li>
+              <li><span>촬영 + 편집 풀 패키지</span><span class="amt">문의</span></li>
+              <li><span>월 단위 영상 콘텐츠 운영</span><span class="amt">문의</span></li>
+            </ul>
+            <p class="note">* 분량·촬영 유무에 따라 견적이 달라집니다. 상담 시 안내드립니다.</p>
+            <div class="catcta"><a class="btn ghost" href="mailto:leekustudio@gmail.com?subject=%5B%EC%98%81%EC%83%81%C2%B7%ED%8E%B8%EC%A7%91%5D%20%EA%B2%AC%EC%A0%81%20%EB%AC%B8%EC%9D%98">영상 견적 문의 →</a></div>
+          </div></div>
+        </details>
+
+        <details class="cat soon">
+          <summary class="cat-head">
+            <span class="cat-no serif">參</span>
+            <span class="cat-t"><span class="kr">브랜딩 · 콘텐츠 큐레이션</span>
+              <span class="desc">곧 더해질 서비스입니다</span></span>
+            <span class="tagpill" style="flex:0 0 auto">준비 중</span>
+          </summary>
+          <div class="cat-body"><div class="cat-inner">
+            <p style="margin:0; color:var(--muted)">브랜드 컨셉·비주얼·웰니스 큐레이션까지 —
+              스튜디오의 세 번째 결이 준비되고 있습니다.</p>
+          </div></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <span class="vlabel">人 · 사람</span>
+    <div class="col reveal">
+      <svg class="divider" viewBox="0 0 320 42" style="margin-bottom:26px" aria-hidden="true"><use href="#divider"/></svg>
+      <p class="eyebrow">Studio</p>
+      <h2>두 사람의 스튜디오</h2>
+      <div class="people">
+        <div class="person">
+          <svg class="av" viewBox="0 0 200 200" aria-hidden="true"><use href="#mugunghwa"/></svg>
+          <h3>이규리 · 현직 마케팅 디렉터</h3>
+          <p style="color:var(--muted); margin:8px 0 0; font-size:15.5px">10년 차 현직 마케터. 건강·웰니스 매체를 거쳐
+            현재 부동산 경매 회사 · <strong>한국경공매협회</strong>에서 마케팅을 이끌며,
+            데이터로 뜨는 주제를 잡는 자동화 시스템을 직접 구축해 씁니다.</p>
+          <div class="creds"><span>부동산 경매 마케팅</span><span>성과 광고</span><span>콘텐츠 전략</span><span>마케팅 자동화</span></div>
+        </div>
+        <div class="person">
+          <svg class="av" viewBox="0 0 200 200" aria-hidden="true"><use href="#mugunghwa"/></svg>
+          <h3>영상 파트너 · 현직 방송 PD</h3>
+          <p style="color:var(--muted); margin:8px 0 0; font-size:15.5px">유튜브 <strong>‘세븐의 골프칠래’</strong>,
+            <strong>이승윤 캠핑 채널</strong> 등을 만든 현직 PD. 셀럽 채널을 키운 기획·연출·편집으로,
+            보는 사람을 움직이는 영상을 만듭니다.</p>
+          <div class="creds"><span>세븐 · 골프칠래</span><span>이승윤 캠핑</span><span>기획·연출·편집</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="col reveal">
+      <svg style="width:52px;height:52px;margin:0 auto 6px;display:block" viewBox="0 0 200 200" aria-hidden="true"><use href="#mugunghwa"/></svg>
+      <h2>먼저, 30분만 이야기해요</h2>
+      <p class="lead" style="margin:0 auto 10px; text-align:center">지금 무엇이 막혀 있는지 무료로 함께 봅니다.
+        마케팅이든 영상이든, 필요한 것부터.</p>
+      <div class="btn-row" style="justify-content:center">
+        <a class="btn" href="mailto:leekustudio@gmail.com?subject=%5B%EB%A6%AC%EC%BF%A0%20%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4%5D%20%EB%AC%B4%EB%A3%8C%20%EC%83%81%EB%8B%B4%20%EC%8B%A0%EC%B2%AD&body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94.%20%EB%AC%B4%EB%A3%8C%20%EC%83%81%EB%8B%B4%EC%9D%84%20%EC%8B%A0%EC%B2%AD%ED%95%A9%EB%8B%88%EB%8B%A4.%0A%0A-%20%EC%97%85%EC%A2%85%3A%0A-%20%EA%B4%80%EC%8B%AC%20%EC%84%9C%EB%B9%84%EC%8A%A4%3A%0A-%20%EC%97%B0%EB%9D%BD%EC%B2%98%3A">무료 상담 신청 →</a>
+      </div>
+      <p class="fine">신청하면 leekustudio@gmail.com 으로 메일이 열립니다.</p>
+    </div>
+  </section>
+
+  <footer><div class="col">리쿠 스튜디오 · 마케팅과 영상 &nbsp;·&nbsp; leekustudio@gmail.com</div></footer>
+</div>
+
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+  // reveal
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){e.target.classList.add('in'); io.unobserve(e.target);}});},{threshold:.14});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+
+  // small blossom SVG string for cursor + ambient
+  function blossom(size,rot){
+    return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 200 200">'+
+      '<g transform="rotate('+(rot||0)+' 100 100)">'+
+      '<use href="#mugunghwa"/></g></svg>';
+  }
+
+  // cursor flowers
+  if(fine && !reduce){
+    var layer=document.getElementById('cursorlayer');
+    var last=0, lx=0, ly=0;
+    addEventListener('mousemove',function(e){
+      var now=performance.now();
+      var dist=Math.hypot(e.clientX-lx, e.clientY-ly);
+      if(now-last<70 || dist<10) return;
+      last=now; lx=e.clientX; ly=e.clientY;
+      var f=document.createElement('div');
+      f.className='cflower';
+      var sz=14+Math.random()*14;
+      f.style.left=e.clientX+'px'; f.style.top=e.clientY+'px';
+      f.style.width=sz+'px'; f.style.height=sz+'px';
+      f.innerHTML=blossom(sz, Math.random()*72);
+      layer.appendChild(f);
+      setTimeout(function(){f.remove();},1200);
+    });
+  }
+
+  // ambient falling petals on canvas (subtle)
+  var cv=document.getElementById('petals'), ctx=cv&&cv.getContext('2d');
+  if(cv && ctx && !reduce){
+    var W,H,dpr=Math.min(devicePixelRatio||1,2), parts=[];
+    function size(){var w=cv.parentElement; W=w.clientWidth; H=w.clientHeight;
+      cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);}
+    size(); addEventListener('resize',size);
+    var css=getComputedStyle(document.documentElement);
+    function petalColor(){return css.getPropertyValue('--danshim-soft').trim()||'#F7DEE8';}
+    for(var i=0;i<16;i++){parts.push({x:Math.random()*W, y:Math.random()*H,
+      r:5+Math.random()*7, s:.25+Math.random()*.5, a:Math.random()*Math.PI, sw:.6+Math.random()*.8});}
+    function draw(){ctx.clearRect(0,0,W,H); var col=petalColor();
+      for(var i=0;i<parts.length;i++){var p=parts[i];
+        p.y+=p.s; p.x+=Math.sin(p.a)*.3; p.a+=.01;
+        if(p.y>H+10){p.y=-10; p.x=Math.random()*W;}
+        ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.a);
+        ctx.fillStyle=col; ctx.globalAlpha=.55;
+        ctx.beginPath(); ctx.ellipse(0,0,p.r*.6,p.r,0,0,Math.PI*2); ctx.fill();
+        ctx.restore();}
+      requestAnimationFrame(draw);}
+    draw();
+  }
+})();
+</script>
+</body></html>
