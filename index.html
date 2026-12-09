@@ -173,6 +173,10 @@
   @media(max-width:620px){.people{grid-template-columns:1fr}}
   .person{background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:22px; box-shadow:var(--shadow)}
   .person .av{width:56px;height:56px;margin-bottom:14px}
+  .person .hl{background:linear-gradient(180deg, var(--danshim-soft), var(--surface)); border:1px solid var(--danshim);
+    border-radius:14px; padding:14px 16px; margin:12px 0 4px}
+  .person .hl .stat{font-family:var(--serif); font-size:30px; line-height:1; color:var(--danshim-ink); margin-bottom:6px}
+  .person .hl p{margin:0; color:var(--muted); font-size:14.5px}
   .creds{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
   .creds span{font-size:12.5px; background:var(--blush); border:1px solid var(--line);
     padding:5px 11px;border-radius:100px;color:var(--muted);font-weight:600}
@@ -405,10 +409,13 @@
       <svg class="divider" viewBox="0 0 320 42" style="margin-bottom:26px" aria-hidden="true"><use href="#divider"/></svg>
       <p class="eyebrow">Studio</p>
       <h2>두 사람의 스튜디오</h2>
+      <p class="lead">광고 문구 대신, 실제로 해온 일로 소개합니다.</p>
       <div class="people">
         <div class="person">
           <svg class="av" viewBox="0 0 200 200" aria-hidden="true"><use href="#mugunghwa"/></svg>
           <h3>이규리 · 현직 마케팅 디렉터</h3>
+          <div class="hl"><div class="stat">41명</div>
+            <p>부동산 경매 원데이클래스를 체험단·신청폼·제휴 등 여러 채널로 모집해, 오프라인 41명 참석까지 연결했습니다. 이 서비스가 하는 바로 그 일입니다.</p></div>
           <p style="color:var(--muted); margin:8px 0 0; font-size:15.5px">10년 차 현직 마케터. 국내 대형 건강·의학 미디어에서
             성과 광고와 콘텐츠 마케팅을 운영하며 카카오모먼트·네이버·구글 등 매체별 광고 효율을 직접 관리했습니다.
             현재는 부동산 경매 교육 분야에서 마케팅을 이끌며, 원데이클래스를 다중 채널로 모객해 정원을 채운 경험이 있습니다.
@@ -418,6 +425,8 @@
         <div class="person">
           <svg class="av" viewBox="0 0 200 200" aria-hidden="true"><use href="#mugunghwa"/></svg>
           <h3>영상 파트너 · 현직 방송 PD</h3>
+          <div class="hl"><div class="stat">기획 · 연출 · 편집</div>
+            <p>셀럽 유튜브 채널을 처음부터 기획하고 키워낸 현직 PD가 촬영과 편집을 맡습니다.</p></div>
           <p style="color:var(--muted); margin:8px 0 0; font-size:15.5px">방송 현장에서 다져진 기획·연출·편집 역량을 갖춘 현직 PD.
             가수 세븐의 골프 채널 ‘골프칠래’, 방송인 이승윤의 캠핑 채널 등 셀럽 유튜브 채널을 기획·제작하며 키워냈습니다.
             단순히 조회수만 노리는 영상이 아니라, 브랜드의 결과 메시지에 맞고 실제 문의·전환으로 이어지는 영상을 설계합니다.</p>
